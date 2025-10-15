@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - LinkedMind</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>LinkedMind</span>
+            </div>
+            <nav class="dashboard-nav">
+                <a href="#upload" class="nav-link active">Upload Resume</a>
+                <a href="#history" class="nav-link">History</a>
+                <a href="#profile" class="nav-link">Profile</a>
+            </nav>
+            <div class="user-menu">
+                <div class="user-info">
+                    <span>Welcome, {{ session.username }}</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-dropdown">
+                    <a href="/logout" class="dropdown-item">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Upload Section -->
+        <section id="upload" class="dashboard-section active">
+            <div class="section-header">
+                <h2>Upload Your Resume</h2>
+                <p>Get AI-powered job predictions and professional bio generation</p>
+            </div>
+
+            <div class="upload-container">
+                <div class="upload-card">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>Drop your resume here</h3>
+                        <p>or <button class="upload-browse">browse files</button></p>
+                        <div class="upload-formats">
+                            <span>Supported formats: PDF, TXT</span>
+                            <span>Max size: 16MB</span>
+                        </div>
+                        <input type="file" id="fileInput" accept=".pdf,.txt" style="display: none;">
+                    </div>
+
+                    <div class="upload-progress" id="uploadProgress" style="display: none;">
+                        <div class="progress-header">
+                            <h4>Analyzing Resume...</h4>
+                            <span class="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-details">
+                            <span id="progressText">Initializing AI models...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-container" id="resultsContainer" style="display: none;">
+                    <div class="results-header">
+                        <h3>Analysis Results</h3>
+                        <div class="processing-info">
+                            <span id="processingTime"></span>
+                            <span id="tokensProcessed"></span>
+                        </div>
+                    </div>
+
+                    <div class="results-grid">
+                        <!-- Job Predictions -->
+                        <div class="result-card">
+                            <div class="card-header">
+                                <h4>
+                                    <i class="fas fa-chart-line"></i>
+                                    Top Recommended Roles
+                                </h4>
+                            </div>
+                            <div class="card-content">
+                                <div id="jobPredictions">
+                                    <!-- Job predictions will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Generated Bio -->
+                        <div class="result-card">
+                            <div class="card-header">
+                                <h4>
+                                    <i class="fas fa-magic"></i>
+                                    Suggested LinkedIn Bio
+                                </h4>
+                                <button class="btn btn-outline btn-small" id="regenerateBio">
+                                    <i class="fas fa-sync"></i>
+                                    Re-generate
+                                </button>
+                            </div>
+                            <div class="card-content">
+                                <div class="bio-container">
+                                    <p id="generatedBio" class="typing-text">
+                                        <!-- Generated bio will appear here with typing effect -->
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="btn btn-primary" id="saveResults">
+                            <i class="fas fa-save"></i>
+                            Save Analysis
+                        </button>
+                        <button class="btn btn-outline" id="newAnalysis">
+                            <i class="fas fa-plus"></i>
+                            New Analysis
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="dashboard-section">
+            <div class="section-header">
+                <h2>Analysis History</h2>
+                <p>Track your resume analysis history and career progression</p>
+            </div>
+
+            <div class="history-container">
+                <div class="history-filters">
+                    <div class="filter-group">
+                        <label>Sort by:</label>
+                        <select id="sortBy">
+                            <option value="date">Date</option>
+                            <option value="role">Role</option>
+                            <option value="confidence">Confidence</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Filter by role:</label>
+                        <select id="filterRole">
+                            <option value="">All Roles</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="history-list" id="historyList">
+                    <div class="empty-state">
+                        <i class="fas fa-history"></i>
+                        <h3>No analysis history yet</h3>
+                        <p>Upload your first resume to see your analysis history here</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="dashboard-section">
+            <div class="section-header">
+                <h2>Profile Settings</h2>
+                <p>Manage your account and preferences</p>
+            </div>
+
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h3>{{ session.username }}</h3>
+                            <p>{{ session.user_id }}</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalAnalyses">0</span>
+                            <span class="stat-label">Total Analyses</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="topRole">-</span>
+                            <span class="stat-label">Top Role</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="avgConfidence">0%</span>
+                            <span class="stat-label">Avg Confidence</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button class="btn btn-outline">
+                            <i class="fas fa-edit"></i>
+                            Edit Profile
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-download"></i>
+                            Export Data
+                        </button>
+                        <button class="btn btn-danger">
+                            <i class="fas fa-trash"></i>
+                            Delete Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Processing your resume...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

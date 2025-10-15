@@ -1,0 +1,149 @@
+{
+  "231501082@rajalakshmi.edu.in": {
+    "name": "lakshiya sri",
+    "password": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+    "created_at": "2025-10-15T13:07:47.495617",
+    "resumes": [
+      {
+        "filename": "LakshiyaSriKMResume.pdf",
+        "uploaded_at": "2025-10-15T13:08:18.795239",
+        "predicted_roles": [
+          {
+            "role": "Web Designing",
+            "confidence": 95
+          },
+          {
+            "role": "Python Developer",
+            "confidence": 85
+          },
+          {
+            "role": "Data Science",
+            "confidence": 70
+          }
+        ],
+        "generated_bio": "Experienced Web Designing specializing in python, java, javascript. Committed to designing user-centered solutions that combine aesthetics with functionality.",
+        "processing_time": 0.1904134750366211
+      },
+      {
+        "filename": "RESUME(f).pdf",
+        "uploaded_at": "2025-10-15T13:09:11.765374",
+        "predicted_roles": [
+          {
+            "role": "Data Science",
+            "confidence": 95
+          },
+          {
+            "role": "Web Designing",
+            "confidence": 95
+          },
+          {
+            "role": "Python Developer",
+            "confidence": 85
+          }
+        ],
+        "generated_bio": "Experienced Data Science specializing in python, java, javascript. Committed to building intelligent systems that solve complex business challenges through data-driven approaches.",
+        "processing_time": 0.12387204170227051
+      },
+      {
+        "filename": "RESUME(f).pdf",
+        "uploaded_at": "2025-10-15T13:14:23.078660",
+        "predicted_roles": [
+          {
+            "role": "Data Science",
+            "confidence": 95
+          },
+          {
+            "role": "Web Designing",
+            "confidence": 95
+          },
+          {
+            "role": "Python Developer",
+            "confidence": 85
+          }
+        ],
+        "generated_bio": "Experienced Data Science specializing in python, java, javascript. Committed to building intelligent systems that solve complex business challenges through data-driven approaches.",
+        "processing_time": 0.08550715446472168
+      },
+      {
+        "filename": "uploaded_resume",
+        "uploaded_at": "2025-10-15T13:14:41.614294",
+        "predicted_roles": [
+          {
+            "confidence": 95,
+            "role": "Data Science"
+          },
+          {
+            "confidence": 95,
+            "role": "Web Designing"
+          },
+          {
+            "confidence": 85,
+            "role": "Python Developer"
+          }
+        ],
+        "generated_bio": "Experienced Data Science specializing in python, java, javascript. Committed to building intelligent systems that solve complex business challenges through data-driven approaches.",
+        "processing_time": 0.09
+      },
+      {
+        "filename": "uploaded_resume",
+        "uploaded_at": "2025-10-15T13:14:45.762003",
+        "predicted_roles": [
+          {
+            "confidence": 95,
+            "role": "Data Science"
+          },
+          {
+            "confidence": 95,
+            "role": "Web Designing"
+          },
+          {
+            "confidence": 85,
+            "role": "Python Developer"
+          }
+        ],
+        "generated_bio": "Experienced Data Science specializing in python, java, javascript. Committed to building intelligent systems that solve complex business challenges through data-driven approaches.",
+        "processing_time": 0.09
+      },
+      {
+        "filename": "resume_sample_student8ea47e04a8fe67e6b7acff0000376a3b.pdf",
+        "uploaded_at": "2025-10-15T13:16:25.397945",
+        "predicted_roles": [
+          {
+            "role": "General Professional",
+            "confidence": 75.0
+          },
+          {
+            "role": "Software Developer",
+            "confidence": 60.0
+          },
+          {
+            "role": "Business Analyst",
+            "confidence": 45.0
+          }
+        ],
+        "generated_bio": "Passionate General Professional with expertise in various technologies. Dedicated to transforming data into actionable insights that drive business growth and innovation.",
+        "processing_time": 0.1170346736907959
+      },
+      {
+        "filename": "uploaded_resume",
+        "uploaded_at": "2025-10-15T13:16:33.658028",
+        "predicted_roles": [
+          {
+            "confidence": 75,
+            "role": "General Professional"
+          },
+          {
+            "confidence": 60,
+            "role": "Software Developer"
+          },
+          {
+            "confidence": 45,
+            "role": "Business Analyst"
+          }
+        ],
+        "generated_bio": "Passionate General Professional with expertise in various technologies. Dedicated to transforming data into actionable insights that drive business growth and innovation.",
+        "processing_time": 0.12
+      }
+    ]
+  }
+}
